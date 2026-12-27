@@ -80,6 +80,8 @@ ruff format .        # format
 
 Dependabot (`.github/dependabot.yml`) opens weekly pull requests that bump the pinned
 Python packages in `requirements*.txt` and the GitHub Actions used by the workflows.
+Actions are pinned to full commit SHAs (the repository settings require it), with the
+version in a trailing comment.
 
 `main` is protected by a GitHub ruleset ("Protect main"): no deletion, force pushes or
 direct pushes. Every change lands via pull request once the CI `test` check passes and an
