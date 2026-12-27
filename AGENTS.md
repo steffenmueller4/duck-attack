@@ -31,6 +31,9 @@ Duck Attack is a small Moorhuhn-style shooter built with Pygame (`pygame-ce`, im
 - Dependency ranges are declared in `pyproject.toml`; exact pins in `requirements*.txt`.
   Update both when adding a dependency. Dependabot only bumps the `requirements*.txt`
   pins; raise a `pyproject.toml` range by hand when a new minimum is actually needed.
+- Pin every GitHub Action in `.github/workflows/` to a full commit SHA with the version in
+  a trailing comment (`uses: owner/action@<sha> # vX.Y.Z`). The repo settings enforce
+  this: a tag reference makes the whole run fail at startup. Dependabot updates both.
 - Keep `ruff check` and `pytest` passing before committing.
 - Keep the docs current: with every change, update `README.md` (setup, how to play,
   layout) and `AGENTS.md` (commands, conventions, architecture, testing) in the same task.
